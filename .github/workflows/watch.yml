@@ -12,8 +12,8 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: state.json
-          key: state-${{ github.run_id }}
-          restore-keys: state-
+          key: state2-${{ github.run_id }}
+          restore-keys: state2-
       - run: TZ=Europe/London python3 watch.py --once
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -21,4 +21,4 @@ jobs:
         if: always()
         with:
           path: state.json
-          key: state-${{ github.run_id }}
+          key: state2-${{ github.run_id }}
